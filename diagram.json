@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp32", "top": -4.9, "left": 4.6, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -124.5, "left": 138.6, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot_water", "top": -145.3, "left": -173, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot_oxygen", "top": -30, "left": -170, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot_ph", "top": 90, "left": -170, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp32:4", "dht1:SDA", "green", [ "v:0" ] ],
+    [ "esp32:35", "pot_water:SIG", "blue", [ "v:0" ] ],
+    [ "esp32:32", "pot_oxygen:SIG", "yellow", [ "v:0" ] ],
+    [ "esp32:34", "pot_ph:SIG", "purple", [ "v:0" ] ],
+    [ "esp32:3V3", "dht1:VCC", "red", [ "v:0" ] ],
+    [ "esp32:3V3", "pot_water:VCC", "red", [ "v:0" ] ],
+    [ "esp32:3V3", "pot_oxygen:VCC", "red", [ "v:0" ] ],
+    [ "esp32:3V3", "pot_ph:VCC", "red", [ "v:0" ] ],
+    [ "esp32:GND.1", "dht1:GND", "black", [ "v:0" ] ],
+    [ "esp32:GND.1", "pot_water:GND", "black", [ "v:0" ] ],
+    [ "esp32:GND.1", "pot_oxygen:GND", "black", [ "v:0" ] ],
+    [ "esp32:GND.1", "pot_ph:GND", "black", [ "v:0" ] ],
+    [ "pot_water:SIG", "esp32:D35", "green", [ "v43.1", "h111.8", "v96" ] ],
+    [ "pot_oxygen:SIG", "esp32:D32", "green", [ "v0" ] ],
+    [ "pot_ph:SIG", "esp32:D34", "green", [ "v23.9", "h92.6", "v-134.4" ] ],
+    [ "dht1:SDA", "esp32:D4", "green", [ "v0" ] ],
+    [ "pot_water:VCC", "pot_oxygen:VCC", "red", [ "v43.1", "h-80.6" ] ],
+    [ "pot_oxygen:VCC", "pot_ph:VCC", "red", [ "v47.9", "h53.8" ] ],
+    [ "pot_ph:VCC", "dht1:VCC", "red", [ "v43.1", "h265" ] ],
+    [ "pot_ph:GND", "dht1:GND", "black", [ "v52.7", "h333" ] ],
+    [ "pot_oxygen:GND", "pot_ph:GND", "black", [ "v0" ] ],
+    [ "pot_water:GND", "pot_oxygen:GND", "black", [ "v0" ] ],
+    [ "pot_water:GND", "esp32:GND.2", "black", [ "v14.3", "h141", "v211.2" ] ]
+  ],
+  "dependencies": {}
+}
